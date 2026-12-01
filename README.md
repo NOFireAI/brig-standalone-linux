@@ -320,7 +320,7 @@ urunc and hull, which have none for Linux:
 | urunc, containerd-shim-urunc-v2 | built from `NOFireAI/urunc_fork` at commit `4b4e8a7` (branch `brig`) | CGO-static, built in a Go container |
 | hull | built from `brig-sh/hull` at commit `d373e8f` (branch `chore/urunc-fork-boot-assets`, brig-sh/hull#177, after `v0.2.0`), which publishes no Linux release | static (`CGO_ENABLED=0`), built in a Go container, with no telemetry endpoint |
 | hvi | `brig-sh/hvi-vmm` release `v0.1.0-rc.3` (commit `bde7c58`); a gateway hvi cannot reach is a warning and a fallback to its stub stack on every release, and rc.3 makes a connected socket that does not clone fatal; hull pins its own hvi for macOS (`hvi.pin`) and does not check this one | fetched, musl-static; its `SHA256SUMS` cosign-verified against hvi-vmm's release workflow, the tarball pinned by sha256 |
-| guest kernel, container-initrd | `ghcr.io/nofireai/hull-assets` `0.1.14` | fetched by digest once its cosign signature checks out; the initrd is urunit. urunc's `packaging/container-initrd/urunit.pin` names `48a61bd`; hull-assets `0.1.14` does not record its urunit, so the bundle records that commit as `urunit_expected`. The build refuses a hull-assets bundle built from another urunc |
+| guest kernel, container-initrd | `ghcr.io/brig-sh/boot-assets` `0.2.1` | fetched by digest once its cosign signature checks out, signed by boot-assets' `build-assets.yml` on `main`; the initrd is urunit. urunc's `packaging/container-initrd/urunit.pin` names `eddeae7`; boot-assets `0.2.1` does not record its urunit, so the bundle records that commit as `urunit_expected`. The build refuses a boot-assets bundle built from another urunc |
 | monitors, virtiofsd | `urunc-dev/monitors-build` | fetched, pinned by sha256 |
 | containerd, runc, nerdctl, CNI | upstream releases | fetched, upstream checksums |
 | cosign | `sigstore/cosign` | fetched, pinned by sha256 |
@@ -378,7 +378,7 @@ $ URUNC_REF= URUNC_BRANCH=<branch> scripts/build-bundle.sh --arch amd64 --versio
 
 A branch given without a ref is refused, since it is unclear which of the two
 was meant. A tip build also has to match the guest assets (below), so it fails
-unless `ASSETS_VERSION` names a hull-assets release built from that tip.
+unless `ASSETS_VERSION` names a boot-assets release built from that tip.
 
 hull is pinned the same way, with `HULL_REF_DEFAULT` and `HULL_BRANCH_DEFAULT`,
 recorded in `pins.env` as `HULL_REF` and `HULL_PINNED`, and `HULL_REF` and
@@ -388,18 +388,20 @@ commit (its `internal/urunckeys`), which has to be this bundle's urunc. The
 build reads that commit from the hull checkout and refuses a hull written against
 another urunc.
 
-### The initrd comes from hull-assets, checked against urunc
+### The initrd comes from boot-assets, checked against urunc
 
 brig execs into a guest through the exec agent in urunit, whose wire protocol
-(`pkg/agentproto`) is a contract with the urunc shim. Since hull-assets
-`0.1.11`, its initrd is urunit's single binary: `/urunit`, the early init, the
-supervisor and the agent, with `/init`, `/vz-init` and `/urunit-agent` linked to
-it. hull-assets builds it from the urunit commit that urunc pins, and records
-that urunc in the `bundle.json` it signs, as `sources.urunc.ref`.
+(`pkg/agentproto`) is a contract with the urunc shim. The initrd that
+[`brig-sh/boot-assets`](https://github.com/brig-sh/boot-assets) builds is
+urunit's single binary: `/urunit`, the early init, the supervisor and the
+agent, with `/init` and `/urunit-agent` linked to it. Since boot-assets
+`0.2.1`, `/init` is the one early init on every host. boot-assets builds it
+from the urunit commit that urunc pins, and records that urunc in the
+`bundle.json` it signs, as `sources.urunc.ref`.
 
 So `build-bundle.sh` takes the kernel and the initrd from the same signed
-hull-assets bundle. `scripts/check-assets.sh` refuses the bundle unless
-`sources.urunc.ref` is the urunc this tarball carries. hull-assets does not
+boot-assets bundle. `scripts/check-assets.sh` refuses the bundle unless
+`sources.urunc.ref` is the urunc this tarball carries. boot-assets does not
 record its urunit commit yet. When it does, the check also requires it to be the
 one urunc pins.
 

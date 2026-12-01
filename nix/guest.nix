@@ -5,11 +5,11 @@
 }:
 
 # The guest kernel, the container-initrd and the monitors, taken from the
-# Linux runtime bundle release. The kernel is built by hull-assets, whose
-# repository is not public, the initrd is assembled by scripts/build-bundle.sh
-# from urunit and busybox, and hvi is a static binary from brig-sh/hull. Until
-# those build here, the bundle tarball is the source, pinned by the sha256 its
-# signed checksums.txt lists.
+# Linux runtime bundle release. The kernel and the initrd come from
+# brig-sh/boot-assets. The v0.1.0-rc21 tarball pinned below predates it, and
+# carries the ones from hull-assets. hvi is a static binary from brig-sh/hull.
+# Until those build here, the bundle tarball is the source, pinned by the
+# sha256 its signed checksums.txt lists.
 #
 # virtiofsd and cloud-hypervisor come from the same tarball although nixpkgs
 # has both: urunc pivots into a monitor rootfs of its own before it spawns

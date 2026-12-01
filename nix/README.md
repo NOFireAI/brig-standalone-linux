@@ -113,9 +113,9 @@ Debian is writable by root and `/usr/sbin` and `/lib` exist there:
 
 ## Why some pieces are binaries
 
-Three things in `brig-guest` are not built here. The guest kernel comes from
-`hull-assets`, whose repository is not public. The initrd is assembled by
-`scripts/build-bundle.sh` from `urunit` and busybox. `hvi` is a static build
+Three things in `brig-guest` are not built here. The guest kernel and the
+initrd come from `brig-sh/boot-assets`. The `v0.1.0-rc21` tarball pinned here
+predates it, and carries the ones from `hull-assets`. `hvi` is a static build
 from `brig-sh/hull`. All three are taken from the bundle release tarball,
 pinned by the sha256 its signed `checksums.txt` lists.
 

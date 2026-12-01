@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Run scripts/check-assets.sh against hull-assets bundle.json files written here,
+# Run scripts/check-assets.sh against boot-assets bundle.json files written here,
 # and check that it passes only assets built from the urunc the bundle carries.
 
 set -eu
@@ -17,15 +17,15 @@ urunc=4b4e8a72f61878062862171c93ee96005f58bdfe
 urunit=eddeae7b54f0b3a9aa4c4655670147675bb29502
 other=1111111111111111111111111111111111111111
 
-# assets <urunc-source-json>: write the bundle.json hull-assets 0.1.12 ships,
-# with the given sources object.
+# assets <urunc-source-json>: write a bundle.json in the layout boot-assets'
+# oci/push-bundle.sh writes, with the given sources object.
 assets() {
     cat > "$T/bundle.json" <<EOF
 {
   "schemaVersion": 1,
   "platform": "linux-amd64",
-  "version": "0.1.12",
-  "kernel": { "file": "bzImage", "version": "6.18.59" },
+  "version": "0.2.1",
+  "kernel": { "file": "bzImage", "version": "6.18.66" },
   "sources": {
     $1
   }
@@ -45,7 +45,7 @@ refused() {
     grep -q "$1" "$T/err" || { cat "$T/err" >&2; fail "$2 was refused, but not with '$1'"; }
 }
 
-# 1. The bundle.json of hull-assets 0.1.12: urunc matches, no urunit recorded.
+# 1. A bundle.json as boot-assets writes it: urunc matches, no urunit recorded.
 assets "\"urunc\": { \"repo\": \"https://github.com/NOFireAI/urunc_fork\", \"ref\": \"$urunc\" }"
 check || { cat "$T/err" >&2; fail "matching assets were refused"; }
 [ "$(cat "$T/out")" = "$urunc -" ] || fail "printed '$(cat "$T/out")', not the urunc ref and no urunit"

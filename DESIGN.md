@@ -39,9 +39,9 @@ now done and is what `install.sh` and `scripts/build-bundle.sh` produce.
   static, so native per arch under qemu/binfmt). The source is pinned to a
   commit, since a branch tip moves with every push. The README's build section
   says how to move the pin.
-  The kernel and the initrd are fetched from `ghcr.io/nofireai/hull-assets` on
+  The kernel and the initrd are fetched from `ghcr.io/brig-sh/boot-assets` on
   both arches, by digest, once its cosign signature checks out. The initrd is
-  urunit alone, and its agent has to match the urunc shim. hull-assets records
+  urunit alone, and its agent has to match the urunc shim. boot-assets records
   the urunc it built from in its signed `bundle.json`, and the build refuses a
   bundle whose urunc is not the one in the tarball.
 - **The installer's own job** is the host wiring the tarball cannot carry: create
