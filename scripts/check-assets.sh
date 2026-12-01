@@ -1,11 +1,11 @@
 #!/bin/sh
 #
-# Check that a hull-assets bundle was built from the urunc this bundle carries.
+# Check that a boot-assets bundle was built from the urunc this bundle carries.
 #
 #   scripts/check-assets.sh <bundle.json> <urunc-ref> <urunit-ref>
 #
-# The initrd in a hull-assets bundle is urunit, and urunit's exec agent has to
-# speak the protocol of the urunc shim. hull-assets records the urunc it was
+# The initrd in a boot-assets bundle is urunit, and urunit's exec agent has to
+# speak the protocol of the urunc shim. boot-assets records the urunc it was
 # built from as sources.urunc.ref in its bundle.json. That ref must be
 # <urunc-ref>. When bundle.json also records sources.urunit.ref, it must be
 # <urunit-ref>, the commit urunc pins in packaging/container-initrd/urunit.pin.
@@ -29,7 +29,7 @@ urunit_ref="$3"
 
 [ -s "$json" ] || die "$json is missing, so the initrd cannot be matched to urunc $urunc_ref"
 
-# sources.<name>.ref, from the one-object-per-source layout hull-assets writes.
+# sources.<name>.ref, from the one-object-per-source layout boot-assets writes.
 # jq is not a build requirement, so sed reads it.
 source_ref() {
     tr -d '\n' < "$json" \
@@ -39,7 +39,7 @@ source_ref() {
 got="$(source_ref urunc)"
 [ -n "$got" ] || die "$json records no sources.urunc.ref, so the initrd cannot be matched to urunc $urunc_ref"
 [ "$got" = "$urunc_ref" ] || die "the guest assets were built from urunc $got, but this bundle carries urunc $urunc_ref.
-    The initrd's exec agent must match the urunc shim. Move ASSETS_VERSION to a hull-assets
+    The initrd's exec agent must match the urunc shim. Move ASSETS_VERSION to a boot-assets
     release built from urunc $urunc_ref, or move URUNC_REF_DEFAULT to $got."
 
 # A urunit source whose ref the sed cannot read is refused. Treating it as

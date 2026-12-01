@@ -63,17 +63,17 @@ unpacks what the build produced.
 ### The kernel and the initrd are fetched
 
 The two files a generic boot names are the guest kernel and the initrd. Both are
-fetched from hull-assets on both arches, the OCI artifact hull and brig already
-boot from, one tag per platform, pulled with the bundled `oras`:
+fetched from `brig-sh/boot-assets` on both arches, one tag per platform, pulled
+with the bundled `oras`:
 
 ```
-ghcr.io/nofireai/hull-assets:<version>-linux-<arch>   immutable
-ghcr.io/nofireai/hull-assets:linux-<arch>             moving
+ghcr.io/brig-sh/boot-assets:<version>-linux-<arch>   immutable
+ghcr.io/brig-sh/boot-assets:linux-<arch>             moving
 ```
 
 The build resolves the `<version>` tag once. The bundled `cosign` checks the
 signature on the digest it names, against the identity brig checks: the
-`build-assets.yml` workflow in `NOFireAI/hull-assets`. The build then pulls that
+`build-assets.yml` workflow in `brig-sh/boot-assets`. The build then pulls that
 digest. The artifact's layers are the files themselves, each named by its
 `org.opencontainers.image.title`, so each file's sha256 is its layer digest in
 the signed manifest.
@@ -86,17 +86,16 @@ the sha256 of the kernel and the initrd, and each release publishes it as
 
 **The initrd has to match urunc.** brig execs into a guest through the exec
 agent in urunit, whose wire protocol (`pkg/agentproto`) is a contract with the
-urunc shim. Since hull-assets `0.1.11`, its initrd is one binary:
+urunc shim. The boot-assets initrd is one binary:
 
 - `/urunit`, static, from `NOFireAI/urunit` at the commit urunc pins in
-  `packaging/container-initrd/urunit.pin`. It is the early init (`/init`,
-  `/vz-init` and `/urunit-agent` are links to it), the PID 1 supervisor and the
-  exec agent.
+  `packaging/container-initrd/urunit.pin`. It is the early init (`/init` and
+  `/urunit-agent` are links to it), the PID 1 supervisor and the exec agent.
 
-hull-assets records the urunc it built from in its signed `bundle.json`, as
+boot-assets records the urunc it built from in its signed `bundle.json`, as
 `sources.urunc.ref`. `scripts/check-assets.sh` refuses the bundle unless that is
-the urunc this tarball carries. hull-assets does not record its urunit commit
-yet; when it does, the check requires the commit urunc pins. hull-assets' own
+the urunc this tarball carries. boot-assets does not record its urunit commit
+yet; when it does, the check requires the commit urunc pins. boot-assets' own
 build checks that urunit is built for the target architecture. The installer
 just fetches and unpacks the tarball; it never builds an initrd.
 
@@ -158,11 +157,11 @@ refuses a stock binary, rather than printing a table of zeroes.
    assets optional? A separate build keeps a stock tarball small.
 2. Where do the Option-C patches live once they are pushed? A branch is enough to
    build from; upstream is better.
-3. Settled: the guest kernel is fetched from `hull-assets`, by the same tags hull
+3. Settled: the guest kernel is fetched from `boot-assets`, by the same tags hull
    uses, and checked against its signature; the runtime is built from
    `NOFireAI/urunc_fork` at a pinned commit
    (`4b4e8a7`, on `brig`); and the initrd comes from the same
-   hull-assets bundle as the kernel, which the build refuses unless it was built
+   boot-assets bundle as the kernel, which the build refuses unless it was built
    from that urunc. urunc is pinned to a commit because a branch tip moves with
    every push; the README's build section says how to move it.
 4. Settled: `build-bundle.sh` fetches hvi from a signed `brig-sh/hvi-vmm`

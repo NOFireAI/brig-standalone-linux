@@ -12,9 +12,9 @@
 # monitors, the urunc runtime, hull, the guest kernel and initrd, plus every
 # config file, systemd unit, wrapper and the uninstaller. Most components are
 # upstream release artifacts, hvi among them. The kernel and the initrd come
-# from the signed hull-assets bundle. urunc is built here from the brig branch
-# of NOFireAI/urunc_fork, because no urunc release carries what brig needs, and
-# hull from brig-sh/hull, which publishes no Linux release.
+# from the signed brig-sh/boot-assets bundle. urunc is built here from the brig
+# branch of NOFireAI/urunc_fork, because no urunc release carries what brig
+# needs, and hull from brig-sh/hull, which publishes no Linux release.
 #
 #   scripts/build-bundle.sh --arch amd64 --version v0.1.0 --out dist
 #   scripts/build-bundle.sh --arch arm64 --version v0.1.0 --variant generic-boot
@@ -138,7 +138,7 @@ HULL_BRANCH_DEFAULT=chore/urunc-fork-boot-assets
 HULL_REF_DEFAULT=d373e8fb69db2e9b2208b96feb4e9bed308bef72
 HULL_GO_IMAGE="${HULL_GO_IMAGE:-golang:1.26.8}"
 # urunit, the one binary of the initrd, is not built here: the initrd comes from
-# hull-assets. pins.env records the urunit commit that urunc pins in
+# boot-assets. pins.env records the urunit commit that urunc pins in
 # packaging/container-initrd/urunit.pin.
 # hvi: the monitor brig boots a generic container on. It is a signed
 # brig-sh/hvi-vmm release, static against musl. hull pins its own hvi for
@@ -158,7 +158,7 @@ if [ -n "${HULL_BRANCH:-}" ] && [ "$HULL_BRANCH" != "$HULL_BRANCH_DEFAULT" ] && 
     fatal "HULL_BRANCH=$HULL_BRANCH is set but HULL_REF is not. Set HULL_REF= to build that branch's tip, or HULL_REF=<commit> to build one commit from it."
 fi
 if [ -n "${URUNIT_REF+set}" ] || [ -n "${URUNIT_BRANCH+set}" ] || [ -n "${URUNIT_REPO+set}" ]; then
-    fatal "urunit is no longer built here: URUNIT_REPO, URUNIT_REF and URUNIT_BRANCH do nothing. The initrd comes from hull-assets; move ASSETS_VERSION to a release built from the urunit you want."
+    fatal "urunit is no longer built here: URUNIT_REPO, URUNIT_REF and URUNIT_BRANCH do nothing. The initrd comes from boot-assets; move ASSETS_VERSION to a release built from the urunit you want."
 fi
 if [ -n "${HVI_REF+set}" ] || [ -n "${HVI_BRANCH+set}" ]; then
     fatal "hvi is no longer built from source: HVI_REF and HVI_BRANCH do nothing. Move HVI_VERSION and its pins to another release instead."
@@ -216,11 +216,11 @@ else
     MONITORS="${MONITORS:-hvi firecracker cloud-hypervisor solo5-hvt solo5-spt}"
 fi
 ASSETS_REGISTRY="${ASSETS_REGISTRY:-ghcr.io}"
-ASSETS_REPO="${ASSETS_REPO:-nofireai/hull-assets}"
-ASSETS_VERSION="${ASSETS_VERSION:-0.1.14}"
-# Who signs hull-assets: the identity brig checks before it boots a kernel from
+ASSETS_REPO="${ASSETS_REPO:-brig-sh/boot-assets}"
+ASSETS_VERSION="${ASSETS_VERSION:-0.2.1}"
+# Who signs boot-assets: the identity brig checks before it boots a kernel from
 # there. The build checks the same one before it packs the kernel.
-ASSETS_SIGNER_DEFAULT='^https://github\.com/NOFireAI/hull-assets/\.github/workflows/build-assets\.yml@refs/heads/main$'
+ASSETS_SIGNER_DEFAULT='^https://github\.com/brig-sh/boot-assets/\.github/workflows/build-assets\.yml@refs/heads/main$'
 ASSETS_SIGNER="${ASSETS_SIGNER:-$ASSETS_SIGNER_DEFAULT}"
 ASSETS_ISSUER="${ASSETS_ISSUER:-https://token.actions.githubusercontent.com}"
 VIRTIOFSD="${VIRTIOFSD:-true}"
@@ -1059,7 +1059,7 @@ else
 fi
 
 # ---- urunit: the commit urunc pins (generic-boot / introspection) -----------
-# The initrd comes from hull-assets below, and urunit is the whole of it. The
+# The initrd comes from boot-assets below, and urunit is the whole of it. The
 # exec agent in urunit has to match the urunc shim's protocol. So the urunit
 # commit brig expects is the one the urunc checkout ($src) pins, and the guest
 # assets are checked against it.
@@ -1304,10 +1304,10 @@ fi
 chmod 0755 "$STAGE"/bin/*
 
 # ---- guest boot assets (generic-boot / introspection) ------------------------
-# The kernel and the initrd come from hull-assets on both arches, pulled with
+# The kernel and the initrd come from boot-assets on both arches, pulled with
 # the oras we just bundled. The tag is resolved once, the cosign we just bundled
 # checks the signature on the digest it names, and that digest is what is
-# pulled. So both files are the ones hull-assets signed, and so is the
+# pulled. So both files are the ones boot-assets signed, and so is the
 # bundle.json that says which urunc they were built from.
 ASSETS_URUNC_REF=""
 KERNEL_SOURCE=""
@@ -1344,7 +1344,7 @@ if [ "$VARIANT" != "stock" ]; then
     ASSETS_URUNC_REF="${a_refs%% *}"
     a_urunit="${a_refs#* }"
 
-    # Replace hull-assets' bundle.json with one that says where each file came
+    # Replace boot-assets' bundle.json with one that says where each file came
     # from. ref is the urunc the initrd matches. urunit is the commit the signed
     # assets record. When they record none, urunit_expected is the commit urunc
     # pins, which nothing here checked against the initrd.
@@ -1354,7 +1354,7 @@ if [ "$VARIANT" != "stock" ]; then
         urunit_json="\"urunit\": \"$a_urunit\""
     fi
     cat > "$g/bundle.json" <<JSON
-{"ref": "$URUNC_REF", $urunit_json, "built_by": "hull-assets", "packed_by": "brig-build-bundle", "kernel": {"file": "$kernel", "source": "$KERNEL_SOURCE"}, "initrd": {"file": "container-initrd", "source": "$KERNEL_SOURCE"}}
+{"ref": "$URUNC_REF", $urunit_json, "built_by": "boot-assets", "packed_by": "brig-build-bundle", "kernel": {"file": "$kernel", "source": "$KERNEL_SOURCE"}, "initrd": {"file": "container-initrd", "source": "$KERNEL_SOURCE"}}
 JSON
     # The digests of the two files that boot. brig compares them with the
     # files before a boot. The same bytes go out as a release asset, which the

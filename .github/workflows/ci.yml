@@ -70,7 +70,7 @@ jobs:
           done
 
   # Build the real bundle on each arch's native runner: urunc from source (never
-  # a released urunc), the guest kernel and initrd pulled from hull-assets, the
+  # a released urunc), the guest kernel and initrd pulled from boot-assets, the
   # configs generated, everything packed. Native, so no qemu. A smoke test of the
   # whole build path -- not a reproducibility gate, since a source-built urunc is
   # not byte-for-byte identical across builds.
@@ -108,7 +108,7 @@ jobs:
             --variant generic-boot ${{ matrix.flag }} --out dist
 
       # The published record must be the one in the tree, and it must match the
-      # kernel and initrd the tree carries. pins.env names the hull-assets
+      # kernel and initrd the tree carries. pins.env names the boot-assets
       # bundle both came from by digest, and both must be that bundle's bytes.
       - name: Check the boot-asset digests
         run: |
@@ -142,7 +142,7 @@ jobs:
             echo "$name: $want, as in $src"
           done < "$g/SHA256SUMS"
           cat "$g/bundle.json"
-          jq -e --arg s "$src" '.built_by == "hull-assets" and .kernel.source == $s and .initrd.source == $s' \
+          jq -e --arg s "$src" '.built_by == "boot-assets" and .kernel.source == $s and .initrd.source == $s' \
             "$g/bundle.json" > /dev/null \
             || { echo "bundle.json does not name $src as the source of both files"; exit 1; }
 
