@@ -44,8 +44,8 @@ by `build-bundle.sh` and packed into the tarball. The installer just unpacks the
 ### The runtime is built, then packed
 
 No urunc release publishes a binary that boots a generic container. So the build
-compiles one, from `urunc-dev/urunc` at the commit `build-bundle.sh` pins
-(`5c6bc70`, on branch `feat/linux-hvi-v050`), in a
+compiles one, from `NOFireAI/urunc_fork` at the commit `build-bundle.sh` pins
+(`4b4e8a7`, on branch `brig`), in a
 `golang:1.26.8` container:
 
 ```console
@@ -160,8 +160,8 @@ refuses a stock binary, rather than printing a table of zeroes.
    build from; upstream is better.
 3. Settled: the guest kernel is fetched from `hull-assets`, by the same tags hull
    uses, and checked against its signature; the runtime is built from
-   `urunc-dev/urunc` at a pinned commit
-   (`5c6bc70`, on `feat/linux-hvi-v050`); and the initrd comes from the same
+   `NOFireAI/urunc_fork` at a pinned commit
+   (`4b4e8a7`, on `brig`); and the initrd comes from the same
    hull-assets bundle as the kernel, which the build refuses unless it was built
    from that urunc. urunc is pinned to a commit because a branch tip moves with
    every push; the README's build section says how to move it.

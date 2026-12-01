@@ -12,9 +12,9 @@
 # monitors, the urunc runtime, hull, the guest kernel and initrd, plus every
 # config file, systemd unit, wrapper and the uninstaller. Most components are
 # upstream release artifacts, hvi among them. The kernel and the initrd come
-# from the signed hull-assets bundle. urunc is built here from urunc-dev/urunc,
-# because no urunc release carries what brig needs, and hull from brig-sh/hull,
-# which publishes no Linux release.
+# from the signed hull-assets bundle. urunc is built here from the brig branch
+# of NOFireAI/urunc_fork, because no urunc release carries what brig needs, and
+# hull from brig-sh/hull, which publishes no Linux release.
 #
 #   scripts/build-bundle.sh --arch amd64 --version v0.1.0 --out dist
 #   scripts/build-bundle.sh --arch arm64 --version v0.1.0 --variant generic-boot
@@ -111,25 +111,18 @@ BRIG_REPO="${BRIG_REPO:-brig-sh/brig}"
 # build log and *_PINNED=false in pins.env. An unset *_REF takes the pin
 # below, which is why these use ${VAR-default} and not ${VAR:-default}.
 #
-# urunc: feat/unchanged_containers on top of urunc v0.8.1, plus the two
-# urunit-agent exec fixes, urunc-dev/urunc#1059 and #1060. It also carries a
-# commit that sizes a container boot's vCPUs from the container's CPU limit,
-# one that boots arm64 guests on cloud-hypervisor's virtio console, one that
-# passes image_type=raw on every --disk (urunc-dev/urunc#1117), which
-# cloud-hypervisor v54.0 requires, and the hvi monitor with exec over its agent
-# socket. On top of that, feat/linux-hvi-v050: urunit's single binary as
-# the whole initrd, the overlay-block root (com.urunc.unikernel.rootfsMode),
-# and stop signals handed to the guest init, which it lets power off when the
-# agent ends the signal session. It writes urunit.conf as the NUL-terminated
-# records of urunc-dev/urunc#1111. The stack sits on urunc main as of
-# 89dfe8d, with the bind-mount fixes of urunc-dev/urunc#1150, and presses a
-# cloud-hypervisor guest's power button when its init cannot take the signal.
-# Last, it hands hvi a socket instead of a tap device and reads the three
-# annotations hull writes for a run on a network gateway, so an hvi guest on
-# Linux can join one.
-URUNC_REPO="${URUNC_REPO:-urunc-dev/urunc}"
-URUNC_BRANCH_DEFAULT=feat/linux-hvi-v050
-URUNC_REF_DEFAULT=5c6bc7060d4f6d33b0d4e8fd388f9f04cc88510b
+# urunc: the brig branch of NOFireAI/urunc_fork, which is urunc main as of
+# 310ea12 (2026-11-30) plus the brig line on top. The brig line boots an unmodified
+# container image as a Linux guest, with exec over urunit's agent. It adds the
+# hvi monitor, with exec over its agent socket and a socket in place of a tap
+# device, so an hvi guest on Linux can join a hull network gateway. It also
+# carries the overlay-block root (com.urunc.unikernel.rootfsMode), vCPUs sized
+# from the container's CPU limit, and stop signals handed to the guest init.
+# urunc writes urunit.conf as NUL-terminated records, and urunit's single
+# binary is the whole initrd.
+URUNC_REPO="${URUNC_REPO:-NOFireAI/urunc_fork}"
+URUNC_BRANCH_DEFAULT=brig
+URUNC_REF_DEFAULT=4b4e8a72f61878062862171c93ee96005f58bdfe
 URUNC_GO_IMAGE="${URUNC_GO_IMAGE:-golang:1.26.8}"
 # hull: the runtime brig drives on macOS, here as a containerd client that boots
 # through the urunc above. brig on Linux still drives nerdctl by default, and
@@ -138,9 +131,11 @@ URUNC_GO_IMAGE="${URUNC_GO_IMAGE:-golang:1.26.8}"
 # *_BRANCH and *_REF rules. hull checks the urunc keys it writes against one
 # urunc commit (its internal/urunckeys), which must be URUNC_REF_DEFAULT: a
 # urunc bump moves this pin to a hull that checks against the new commit.
+# The pin is the head of brig-sh/hull#177, the first hull that requires urunc
+# 4b4e8a7. It moves to main once that lands.
 HULL_REPO="${HULL_REPO:-brig-sh/hull}"
-HULL_BRANCH_DEFAULT=main
-HULL_REF_DEFAULT=d0eab08061f56c0edd5f060109bbee35e19abe64
+HULL_BRANCH_DEFAULT=chore/urunc-fork-boot-assets
+HULL_REF_DEFAULT=d373e8fb69db2e9b2208b96feb4e9bed308bef72
 HULL_GO_IMAGE="${HULL_GO_IMAGE:-golang:1.26.8}"
 # urunit, the one binary of the initrd, is not built here: the initrd comes from
 # hull-assets. pins.env records the urunit commit that urunc pins in

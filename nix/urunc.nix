@@ -5,27 +5,22 @@
 }:
 
 # urunc and its containerd shim, from the branch the Linux runtime bundle
-# builds (feat/linux-hvi-v050). No urunc release reads the boot annotations
-# Brig sets or knows the hvi monitor, so a release is not an option yet. The
-# commit is the one the bundle release records in its pins.env as URUNC_REF.
+# builds: brig on NOFireAI/urunc_fork. No urunc release reads the boot
+# annotations Brig sets or knows the hvi monitor, so a release is not an
+# option yet. The commit is the one the bundle release records in its pins.env
+# as URUNC_REF.
 buildGoModule (finalAttrs: {
   pname = "urunc";
-  version = "0-unstable-2026-11-10";
+  version = "0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
-    owner = "urunc-dev";
-    repo = "urunc";
-    rev = "5c6bc7060d4f6d33b0d4e8fd388f9f04cc88510b";
-    hash = "sha256-XKgvsGtmKeJfDAyDmJ4YtJyC4tkjTHv8nZEcWjKro2I=";
+    owner = "NOFireAI";
+    repo = "urunc_fork";
+    rev = "4b4e8a72f61878062862171c93ee96005f58bdfe";
+    hash = "sha256-i5t917l5EIMZv07MCK5JUpitfLuYidneAp0TCQR249g=";
   };
 
-  vendorHash = "sha256-08PC8ethomYCZTBfP1PVCCXgXeyrSHHoozcVsWmqJUE=";
-
-  # urunc binds /lib, /lib64 and /usr/lib from the host into the monitor's
-  # rootfs for a dynamically linked monitor. NixOS has no /lib or /usr/lib,
-  # and the monitors here are static. The patch skips a directory that is
-  # not there, as upstream already does for /lib64.
-  patches = [ ./urunc-optional-libdirs.patch ];
+  vendorHash = "sha256-1kTOJmvb/fjP3TCXR+qpisT3UqQ5P8OIJhUv2v5l5TA=";
 
   subPackages = [
     "cmd/urunc"
@@ -63,7 +58,7 @@ buildGoModule (finalAttrs: {
 
   meta = {
     description = "Container runtime that boots the container as a microVM";
-    homepage = "https://github.com/urunc-dev/urunc";
+    homepage = "https://github.com/NOFireAI/urunc_fork";
     license = lib.licenses.asl20;
     platforms = lib.platforms.linux;
   };

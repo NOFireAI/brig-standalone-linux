@@ -136,7 +136,7 @@ build() {
 build
 grep -qx "git -C .*/urunc-src fetch -q --depth=1 origin $urunc_pin" "$T/git.log" \
     || { cat "$T/git.log" "$T/out.log" >&2; fail "urunc was not fetched at its pin"; }
-grep -q "urunc: checked out urunc-dev/urunc@$urunc_pin (pinned" "$T/out.log" \
+grep -q "urunc: checked out NOFireAI/urunc_fork@$urunc_pin (pinned" "$T/out.log" \
     || { cat "$T/out.log" >&2; fail "the build log does not name the pinned urunc"; }
 grep -q "urunit: urunc $urunc_pin pins NOFireAI/urunit@$urunit_pin" "$T/out.log" \
     || { cat "$T/out.log" >&2; fail "the build log does not name urunc's urunit pin"; }
@@ -207,7 +207,7 @@ ok "a hull that checks the urunc keys against another urunc is refused"
 build URUNC_REF=
 grep -qx "git -C .*/urunc-src fetch -q --depth=1 origin refs/heads/$urunc_branch" "$T/git.log" \
     || { cat "$T/git.log" >&2; fail "URUNC_REF= did not fetch the branch"; }
-grep -q "WARNING: urunc: built urunc-dev/urunc@$tip, the tip of $urunc_branch" "$T/out.log" \
+grep -q "WARNING: urunc: built NOFireAI/urunc_fork@$tip, the tip of $urunc_branch" "$T/out.log" \
     || { cat "$T/out.log" >&2; fail "a tip build did not warn"; }
 ok "URUNC_REF= builds the tip of the branch, with a warning"
 

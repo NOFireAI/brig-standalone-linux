@@ -13,8 +13,8 @@ ok() { echo "ok - $*"; }
 T="$(mktemp -d)"
 trap 'rm -rf "$T"' EXIT
 
-urunc=5c6bc7060d4f6d33b0d4e8fd388f9f04cc88510b
-urunit=48a61bd480eb57871204523312127b06d0a05363
+urunc=4b4e8a72f61878062862171c93ee96005f58bdfe
+urunit=eddeae7b54f0b3a9aa4c4655670147675bb29502
 other=1111111111111111111111111111111111111111
 
 # assets <urunc-source-json>: write the bundle.json hull-assets 0.1.12 ships,
@@ -46,22 +46,22 @@ refused() {
 }
 
 # 1. The bundle.json of hull-assets 0.1.12: urunc matches, no urunit recorded.
-assets "\"urunc\": { \"repo\": \"https://github.com/urunc-dev/urunc\", \"ref\": \"$urunc\" }"
+assets "\"urunc\": { \"repo\": \"https://github.com/NOFireAI/urunc_fork\", \"ref\": \"$urunc\" }"
 check || { cat "$T/err" >&2; fail "matching assets were refused"; }
 [ "$(cat "$T/out")" = "$urunc -" ] || fail "printed '$(cat "$T/out")', not the urunc ref and no urunit"
 grep -q "records no urunit commit" "$T/err" || fail "a bundle.json without urunit was not reported"
 ok "assets built from this urunc pass, and a missing urunit ref is reported"
 
 # 2. Assets built from another urunc are refused.
-assets "\"urunc\": { \"repo\": \"https://github.com/urunc-dev/urunc\", \"ref\": \"$other\" }"
+assets "\"urunc\": { \"repo\": \"https://github.com/NOFireAI/urunc_fork\", \"ref\": \"$other\" }"
 refused "built from urunc $other, but this bundle carries urunc $urunc" "assets from another urunc"
 ok "assets built from another urunc are refused"
 
 # 3. A recorded urunit must be the one urunc pins.
-assets "\"urunc\": { \"repo\": \"https://github.com/urunc-dev/urunc\", \"ref\": \"$urunc\" },
+assets "\"urunc\": { \"repo\": \"https://github.com/NOFireAI/urunc_fork\", \"ref\": \"$urunc\" },
     \"urunit\": { \"repo\": \"https://github.com/NOFireAI/urunit\", \"ref\": \"$other\" }"
 refused "carry urunit $other, but urunc $urunc pins urunit $urunit" "assets with another urunit"
-assets "\"urunc\": { \"repo\": \"https://github.com/urunc-dev/urunc\", \"ref\": \"$urunc\" },
+assets "\"urunc\": { \"repo\": \"https://github.com/NOFireAI/urunc_fork\", \"ref\": \"$urunc\" },
     \"urunit\": { \"repo\": \"https://github.com/NOFireAI/urunit\", \"ref\": \"$urunit\" }"
 check || { cat "$T/err" >&2; fail "assets with the pinned urunit were refused"; }
 if grep -q "records no urunit commit" "$T/err"; then fail "a recorded urunit was reported missing"; fi
@@ -69,7 +69,7 @@ if grep -q "records no urunit commit" "$T/err"; then fail "a recorded urunit was
 ok "a recorded urunit must be the one urunc pins"
 
 # 3b. A urunit source whose ref cannot be read is refused, not taken as absent.
-assets "\"urunc\": { \"repo\": \"https://github.com/urunc-dev/urunc\", \"ref\": \"$urunc\" },
+assets "\"urunc\": { \"repo\": \"https://github.com/NOFireAI/urunc_fork\", \"ref\": \"$urunc\" },
     \"urunit\": { \"repo\": \"https://github.com/NOFireAI/urunit\", \"build\": { \"arch\": \"amd64\" }, \"ref\": \"$other\" }"
 refused "records a urunit source whose ref could not be read" "a urunit source the check cannot read"
 ok "an unreadable urunit source is refused"
