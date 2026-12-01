@@ -106,10 +106,10 @@ Debian is writable by root and `/usr/sbin` and `/lib` exist there:
   start.
 - urunc runs `/usr/sbin/mke2fs` by default to build the overlay-block
   rootfs. `urunc.toml` points it at the nixpkgs `mke2fs`.
-- urunc binds `/lib`, `/lib64` and `/usr/lib` into the monitor's rootfs for
-  a dynamically linked monitor. NixOS has no `/lib` or `/usr/lib`, and the
-  monitors here are static. `nix/urunc-optional-libdirs.patch` skips a
-  directory that is not there, as upstream already does for `/lib64`.
+- urunc used to bind `/lib`, `/lib64` and `/usr/lib` into the monitor's
+  rootfs, and NixOS has no `/lib` or `/usr/lib`. urunc now binds only the
+  directories a monitor lists in `host_libs`. The monitors here are static,
+  so `urunc.toml` lists none.
 
 ## Why some pieces are binaries
 

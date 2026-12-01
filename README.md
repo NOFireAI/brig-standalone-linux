@@ -317,8 +317,8 @@ urunc and hull, which have none for Linux:
 | Component | Source | In the tarball |
 | --- | --- | --- |
 | brig, brigd, brig-broker | `brig-sh/brig` release | fetched, verified against its signed `checksums.txt` |
-| urunc, containerd-shim-urunc-v2 | built from `urunc-dev/urunc` at commit `5c6bc70` (branch `feat/linux-hvi-v050`) | CGO-static, built in a Go container |
-| hull | built from `brig-sh/hull` at commit `d0eab08` (branch `main`, tagged `v0.2.0`), which publishes no Linux release | static (`CGO_ENABLED=0`), built in a Go container, with no telemetry endpoint |
+| urunc, containerd-shim-urunc-v2 | built from `NOFireAI/urunc_fork` at commit `4b4e8a7` (branch `brig`) | CGO-static, built in a Go container |
+| hull | built from `brig-sh/hull` at commit `d373e8f` (branch `chore/urunc-fork-boot-assets`, brig-sh/hull#177, after `v0.2.0`), which publishes no Linux release | static (`CGO_ENABLED=0`), built in a Go container, with no telemetry endpoint |
 | hvi | `brig-sh/hvi-vmm` release `v0.1.0-rc.3` (commit `bde7c58`); a gateway hvi cannot reach is a warning and a fallback to its stub stack on every release, and rc.3 makes a connected socket that does not clone fatal; hull pins its own hvi for macOS (`hvi.pin`) and does not check this one | fetched, musl-static; its `SHA256SUMS` cosign-verified against hvi-vmm's release workflow, the tarball pinned by sha256 |
 | guest kernel, container-initrd | `ghcr.io/nofireai/hull-assets` `0.1.14` | fetched by digest once its cosign signature checks out; the initrd is urunit. urunc's `packaging/container-initrd/urunit.pin` names `48a61bd`; hull-assets `0.1.14` does not record its urunit, so the bundle records that commit as `urunit_expected`. The build refuses a hull-assets bundle built from another urunc |
 | monitors, virtiofsd | `urunc-dev/monitors-build` | fetched, pinned by sha256 |
@@ -339,11 +339,17 @@ SHA, fails if the checkout is anything else, and records it in `pins.env` as
 `packaging/container-initrd/urunit.pin`. CI checks that record on every bundle
 it builds.
 
-The urunc pin is `feat/linux-hvi-v050`: `feat/unchanged_containers` with
-the exec fixes, the hvi monitor, urunit's single binary as the initrd, the
-overlay-block root (`BRIG_ROOTFS_MODE=overlay-block`) and stop signals handed to
-the guest's init. It also sizes a container boot's vCPUs from the container's
-CPU limit, so `brig run --cpus N` gives the guest N vCPUs.
+The urunc pin is the `brig` branch of `NOFireAI/urunc_fork`: urunc main as of
+`310ea12` (2026-11-30) with the brig line on top. The brig line boots an
+unmodified container image as a Linux guest, with exec over urunit's agent. It
+adds the hvi monitor, urunit's single binary as the initrd, the overlay-block
+root (`BRIG_ROOTFS_MODE=overlay-block`) and stop signals handed to the guest's
+init. It also sizes a container boot's vCPUs from the container's CPU limit, so
+`brig run --cpus N` gives the guest N vCPUs.
+
+urunc main binds no host library directories into a monitor's rootfs unless the
+monitor lists them in `host_libs`. Every monitor in the bundle is static, so the
+bundle's `urunc.toml` lists none.
 
 The bundle ships hvi first in the monitor list and writes a `[monitors.hvi]`
 section, but it names no default monitor: urunc boots whatever monitor the
@@ -367,7 +373,7 @@ To build a branch tip on purpose, set the ref empty. The build then warns in its
 log and records `URUNC_PINNED=false` in `pins.env`:
 
 ```console
-$ URUNC_REF= URUNC_BRANCH=feat/unchanged_containers scripts/build-bundle.sh --arch amd64 --version dev
+$ URUNC_REF= URUNC_BRANCH=<branch> scripts/build-bundle.sh --arch amd64 --version dev
 ```
 
 A branch given without a ref is refused, since it is unclear which of the two
