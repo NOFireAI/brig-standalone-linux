@@ -131,11 +131,9 @@ URUNC_GO_IMAGE="${URUNC_GO_IMAGE:-golang:1.26.8}"
 # *_BRANCH and *_REF rules. hull checks the urunc keys it writes against one
 # urunc commit (its internal/urunckeys), which must be URUNC_REF_DEFAULT: a
 # urunc bump moves this pin to a hull that checks against the new commit.
-# The pin is the head of brig-sh/hull#177, the first hull that requires urunc
-# 4b4e8a7. It moves to main once that lands.
 HULL_REPO="${HULL_REPO:-brig-sh/hull}"
-HULL_BRANCH_DEFAULT=chore/urunc-fork-boot-assets
-HULL_REF_DEFAULT=0b419e2e841c722bff5d8c58c071c22d9ebe9148
+HULL_BRANCH_DEFAULT=main
+HULL_REF_DEFAULT=350d4d5bd696e2fcbf245b65c48fcf91705cd3e9
 HULL_GO_IMAGE="${HULL_GO_IMAGE:-golang:1.26.11}"
 # urunit, the one binary of the initrd, is not built here: the initrd comes from
 # boot-assets. pins.env records the urunit commit that urunc pins in
