@@ -136,7 +136,7 @@ URUNC_GO_IMAGE="${URUNC_GO_IMAGE:-golang:1.26.8}"
 HULL_REPO="${HULL_REPO:-brig-sh/hull}"
 HULL_BRANCH_DEFAULT=chore/urunc-fork-boot-assets
 HULL_REF_DEFAULT=0b419e2e841c722bff5d8c58c071c22d9ebe9148
-HULL_GO_IMAGE="${HULL_GO_IMAGE:-golang:1.26.8}"
+HULL_GO_IMAGE="${HULL_GO_IMAGE:-golang:1.26.11}"
 # urunit, the one binary of the initrd, is not built here: the initrd comes from
 # boot-assets. pins.env records the urunit commit that urunc pins in
 # packaging/container-initrd/urunit.pin.
