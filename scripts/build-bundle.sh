@@ -135,7 +135,7 @@ URUNC_GO_IMAGE="${URUNC_GO_IMAGE:-golang:1.26.8}"
 # 4b4e8a7. It moves to main once that lands.
 HULL_REPO="${HULL_REPO:-brig-sh/hull}"
 HULL_BRANCH_DEFAULT=chore/urunc-fork-boot-assets
-HULL_REF_DEFAULT=d373e8fb69db2e9b2208b96feb4e9bed308bef72
+HULL_REF_DEFAULT=0b419e2e841c722bff5d8c58c071c22d9ebe9148
 HULL_GO_IMAGE="${HULL_GO_IMAGE:-golang:1.26.8}"
 # urunit, the one binary of the initrd, is not built here: the initrd comes from
 # boot-assets. pins.env records the urunit commit that urunc pins in
@@ -217,7 +217,7 @@ else
 fi
 ASSETS_REGISTRY="${ASSETS_REGISTRY:-ghcr.io}"
 ASSETS_REPO="${ASSETS_REPO:-brig-sh/boot-assets}"
-ASSETS_VERSION="${ASSETS_VERSION:-0.2.1}"
+ASSETS_VERSION="${ASSETS_VERSION:-0.2.2}"
 # Who signs boot-assets: the identity brig checks before it boots a kernel from
 # there. The build checks the same one before it packs the kernel.
 ASSETS_SIGNER_DEFAULT='^https://github\.com/brig-sh/boot-assets/\.github/workflows/build-assets\.yml@refs/heads/main$'

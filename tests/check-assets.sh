@@ -24,7 +24,7 @@ assets() {
 {
   "schemaVersion": 1,
   "platform": "linux-amd64",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "kernel": { "file": "bzImage", "version": "6.18.66" },
   "sources": {
     $1
