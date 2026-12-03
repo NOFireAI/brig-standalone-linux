@@ -133,7 +133,7 @@ URUNC_GO_IMAGE="${URUNC_GO_IMAGE:-golang:1.26.8}"
 # urunc bump moves this pin to a hull that checks against the new commit.
 HULL_REPO="${HULL_REPO:-brig-sh/hull}"
 HULL_BRANCH_DEFAULT=main
-HULL_REF_DEFAULT=350d4d5bd696e2fcbf245b65c48fcf91705cd3e9
+HULL_REF_DEFAULT=f77b7591eeec55bb60592778b02212444da1b753
 HULL_GO_IMAGE="${HULL_GO_IMAGE:-golang:1.26.11}"
 # urunit, the one binary of the initrd, is not built here: the initrd comes from
 # boot-assets. pins.env records the urunit commit that urunc pins in
