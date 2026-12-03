@@ -143,10 +143,10 @@ HULL_GO_IMAGE="${HULL_GO_IMAGE:-golang:1.26.11}"
 # macOS (hvi.pin) and does not check this one. The tag,
 # its commit and the sha256 of each tarball describe one release, so a bump
 # changes all four together. scripts/fetch-hvi.sh checks them.
-HVI_VERSION=0.1.0-rc.3
-HVI_COMMIT=bde7c58edf3352e112c7c349448090623390aaec
-HVI_SHA256_LINUX_AMD64=150959b450a9f37fbe53122b28f744d49a41bb05d2faae5edcd11e9fe4498b2a
-HVI_SHA256_LINUX_ARM64=50370df6adb58e3aaaa2ac9c95fea72f239fd8069c2f2bdca40f684f44f7ed31
+HVI_VERSION=0.1.0-rc.4
+HVI_COMMIT=85eddf1aa6aa9e182e4a19c6c2afd49da82328f0
+HVI_SHA256_LINUX_AMD64=8356dbefc72b9d074f9338d899b6dbc9313f450b92c7728a9881af86e39508e2
+HVI_SHA256_LINUX_ARM64=06193a00859d870b3b8357b6522207b4661a108bdef7c683f83e40c43789671f
 # A branch given without a ref would otherwise build the pinned commit and
 # ignore the branch, so ask which one was meant.
 if [ -n "${URUNC_BRANCH:-}" ] && [ "$URUNC_BRANCH" != "$URUNC_BRANCH_DEFAULT" ] && [ -z "${URUNC_REF+set}" ]; then
