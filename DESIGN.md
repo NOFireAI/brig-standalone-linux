@@ -35,7 +35,7 @@ now done and is what `install.sh` and `scripts/build-bundle.sh` produce.
 - **Why urunc is built (at release).** Most components are upstream release
   artifacts, hvi among them (`brig-sh/hvi-vmm` `v0.1.0-rc.4`, cosign-verified).
   urunc has no release that carries what brig needs, so the build compiles it
-  from `NOFireAI/urunc_fork` at commit `4b4e8a7`, on `brig` (CGO
+  from `NOFireAI/urunc_fork` at commit `ce4d453`, on `brig` (CGO
   static, so native per arch under qemu/binfmt). The source is pinned to a
   commit, since a branch tip moves with every push. The README's build section
   says how to move the pin.
