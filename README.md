@@ -317,10 +317,10 @@ urunc and hull, which have none for Linux:
 | Component | Source | In the tarball |
 | --- | --- | --- |
 | brig, brigd, brig-broker | `brig-sh/brig` release | fetched, verified against its signed `checksums.txt` |
-| urunc, containerd-shim-urunc-v2 | built from `NOFireAI/urunc_fork` at commit `4b4e8a7` (branch `brig`) | CGO-static, built in a Go container |
-| hull | built from `brig-sh/hull` at commit `f77b759` (branch `main`, tagged `v0.3.0`), which publishes no Linux release | static (`CGO_ENABLED=0`), built in a Go container, with no telemetry endpoint |
+| urunc, containerd-shim-urunc-v2 | built from `NOFireAI/urunc_fork` at commit `ce4d453` (branch `brig`) | CGO-static, built in a Go container |
+| hull | built from `brig-sh/hull` at commit `a2312ae` (branch `main`, tagged `v0.3.2`), which publishes no Linux release | static (`CGO_ENABLED=0`), built in a Go container, with no telemetry endpoint |
 | hvi | `brig-sh/hvi-vmm` release `v0.1.0-rc.4` (commit `85eddf1`); a gateway hvi cannot reach is a warning and a fallback to its stub stack on every release, and since rc.3 it makes a connected socket that does not clone fatal; hull pins its own hvi for macOS (`hvi.pin`) and does not check this one | fetched, musl-static; its `SHA256SUMS` cosign-verified against hvi-vmm's release workflow, the tarball pinned by sha256 |
-| guest kernel, container-initrd | `ghcr.io/brig-sh/boot-assets` `0.2.2` | fetched by digest once its cosign signature checks out, signed by boot-assets' `build-assets.yml` on `main`; the initrd is urunit. urunc's `packaging/container-initrd/urunit.pin` names `eddeae7`; boot-assets `0.2.2` does not record its urunit, so the bundle records that commit as `urunit_expected`. The build refuses a boot-assets bundle built from another urunc |
+| guest kernel, container-initrd | `ghcr.io/brig-sh/boot-assets` `0.2.3` | fetched by digest once its cosign signature checks out, signed by boot-assets' `build-assets.yml` on `main`; the initrd is urunit. urunc's `packaging/container-initrd/urunit.pin` names `1fc32bd`; boot-assets `0.2.3` does not record its urunit, so the bundle records that commit as `urunit_expected`. The build refuses a boot-assets bundle built from another urunc |
 | monitors, virtiofsd | `urunc-dev/monitors-build` | fetched, pinned by sha256 |
 | containerd, runc, nerdctl, CNI | upstream releases | fetched, upstream checksums |
 | cosign | `sigstore/cosign` | fetched, pinned by sha256 |

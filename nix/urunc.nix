@@ -11,13 +11,13 @@
 # as URUNC_REF.
 buildGoModule (finalAttrs: {
   pname = "urunc";
-  version = "0-unstable-2026-12-01";
+  version = "0-unstable-2026-12-05";
 
   src = fetchFromGitHub {
     owner = "NOFireAI";
     repo = "urunc_fork";
-    rev = "4b4e8a72f61878062862171c93ee96005f58bdfe";
-    hash = "sha256-i5t917l5EIMZv07MCK5JUpitfLuYidneAp0TCQR249g=";
+    rev = "ce4d45380e4e25dcfd64e2e26ae75a1c8aceaf16";
+    hash = "sha256-rQKfOGG0GBh7MAKJ/JWY81AAas7+IqTamkYkPpNY9k0=";
   };
 
   vendorHash = "sha256-1kTOJmvb/fjP3TCXR+qpisT3UqQ5P8OIJhUv2v5l5TA=";
