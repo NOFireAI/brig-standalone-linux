@@ -111,18 +111,20 @@ BRIG_REPO="${BRIG_REPO:-brig-sh/brig}"
 # build log and *_PINNED=false in pins.env. An unset *_REF takes the pin
 # below, which is why these use ${VAR-default} and not ${VAR:-default}.
 #
-# urunc: the brig branch of NOFireAI/urunc_fork, which is urunc main as of
-# 310ea12 (2026-11-30) plus the brig line on top. The brig line boots an unmodified
+# urunc: the brig-reviewed branch of NOFireAI/urunc_fork, which is urunc
+# v0.8.2 plus the brig line on top. The brig line boots an unmodified
 # container image as a Linux guest, with exec over urunit's agent. It adds the
 # hvi monitor, with exec over its agent socket and a socket in place of a tap
 # device, so an hvi guest on Linux can join a hull network gateway. It also
 # carries the overlay-block root (com.urunc.unikernel.rootfsMode), vCPUs sized
 # from the container's CPU limit, and stop signals handed to the guest init.
 # urunc writes urunit.conf as NUL-terminated records, and urunit's single
-# binary is the whole initrd.
+# binary is the whole initrd. urunc takes the host paths that annotations name
+# (the boot kernel and initrd, hull's gateway socket) only below
+# [runtime] annotation_host_dirs, which urunc.toml below sets.
 URUNC_REPO="${URUNC_REPO:-NOFireAI/urunc_fork}"
-URUNC_BRANCH_DEFAULT=brig
-URUNC_REF_DEFAULT=ce4d45380e4e25dcfd64e2e26ae75a1c8aceaf16
+URUNC_BRANCH_DEFAULT=brig-reviewed
+URUNC_REF_DEFAULT=8597bb477c13b96f97bfff86a94681d7b80ca431
 URUNC_GO_IMAGE="${URUNC_GO_IMAGE:-golang:1.26.8}"
 # hull: the runtime brig drives on macOS, here as a containerd client that boots
 # through the urunc above. brig on Linux still drives nerdctl by default, and
@@ -133,7 +135,7 @@ URUNC_GO_IMAGE="${URUNC_GO_IMAGE:-golang:1.26.8}"
 # urunc bump moves this pin to a hull that checks against the new commit.
 HULL_REPO="${HULL_REPO:-brig-sh/hull}"
 HULL_BRANCH_DEFAULT=main
-HULL_REF_DEFAULT=a2312ae76e00e2c596969a7ab0cfa3d3269abbe2
+HULL_REF_DEFAULT=e5bc90c9a847e67a962eb73d4b07a2fb4d59c230
 HULL_GO_IMAGE="${HULL_GO_IMAGE:-golang:1.26.11}"
 # urunit, the one binary of the initrd, is not built here: the initrd comes from
 # boot-assets. pins.env records the urunit commit that urunc pins in
@@ -215,7 +217,7 @@ else
 fi
 ASSETS_REGISTRY="${ASSETS_REGISTRY:-ghcr.io}"
 ASSETS_REPO="${ASSETS_REPO:-brig-sh/boot-assets}"
-ASSETS_VERSION="${ASSETS_VERSION:-0.2.3}"
+ASSETS_VERSION="${ASSETS_VERSION:-0.2.4}"
 # Who signs boot-assets: the identity brig checks before it boots a kernel from
 # there. The build checks the same one before it packs the kernel.
 ASSETS_SIGNER_DEFAULT='^https://github\.com/brig-sh/boot-assets/\.github/workflows/build-assets\.yml@refs/heads/main$'
@@ -1386,6 +1388,14 @@ syslog = false
 [timestamps]
 enabled = false
 destination = "$LOG_DIR/timestamps.log"
+
+# The host paths a container's annotations may name: brig's boot kernel and
+# initrd (BRIG_BOOT_ASSETS, which a user can point anywhere) and hull's gateway
+# socket, under each user's home. All of /: whoever can reach containerd here
+# can already start a container that mounts any host path, so a narrower list
+# only breaks those callers.
+[runtime]
+annotation_host_dirs = ["/"]
 CFG
     for m in $MONITORS; do
         case "$m" in
