@@ -13,8 +13,8 @@ ok() { echo "ok - $*"; }
 T="$(mktemp -d)"
 trap 'rm -rf "$T"' EXIT
 
-urunc=ce4d45380e4e25dcfd64e2e26ae75a1c8aceaf16
-urunit=1fc32bd3e8602b87b26101241e9d2ec2a11b6ed0
+urunc=8597bb477c13b96f97bfff86a94681d7b80ca431
+urunit=4245bf92977de893200e624d04cf2a94d89c62db
 other=1111111111111111111111111111111111111111
 
 # assets <urunc-source-json>: write a bundle.json in the layout boot-assets'
@@ -24,7 +24,7 @@ assets() {
 {
   "schemaVersion": 1,
   "platform": "linux-amd64",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "kernel": { "file": "bzImage", "version": "6.18.66" },
   "sources": {
     $1
