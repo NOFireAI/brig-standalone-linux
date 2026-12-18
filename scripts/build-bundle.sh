@@ -124,7 +124,7 @@ BRIG_REPO="${BRIG_REPO:-brig-sh/brig}"
 # [runtime] annotation_host_dirs, which urunc.toml below sets.
 URUNC_REPO="${URUNC_REPO:-NOFireAI/urunc_fork}"
 URUNC_BRANCH_DEFAULT=brig-reviewed
-URUNC_REF_DEFAULT=8597bb477c13b96f97bfff86a94681d7b80ca431
+URUNC_REF_DEFAULT=c8f33802c36bf823eca7a54545154f2f922878e7
 URUNC_GO_IMAGE="${URUNC_GO_IMAGE:-golang:1.26.8}"
 # hull: the runtime brig drives on macOS, here as a containerd client that boots
 # through the urunc above. brig on Linux still drives nerdctl by default, and
@@ -135,7 +135,7 @@ URUNC_GO_IMAGE="${URUNC_GO_IMAGE:-golang:1.26.8}"
 # urunc bump moves this pin to a hull that checks against the new commit.
 HULL_REPO="${HULL_REPO:-brig-sh/hull}"
 HULL_BRANCH_DEFAULT=main
-HULL_REF_DEFAULT=e5bc90c9a847e67a962eb73d4b07a2fb4d59c230
+HULL_REF_DEFAULT=dfb8f966acf3eb3e8bc662819d96a33573fa34cd
 HULL_GO_IMAGE="${HULL_GO_IMAGE:-golang:1.26.11}"
 # urunit, the one binary of the initrd, is not built here: the initrd comes from
 # boot-assets. pins.env records the urunit commit that urunc pins in
@@ -217,7 +217,7 @@ else
 fi
 ASSETS_REGISTRY="${ASSETS_REGISTRY:-ghcr.io}"
 ASSETS_REPO="${ASSETS_REPO:-brig-sh/boot-assets}"
-ASSETS_VERSION="${ASSETS_VERSION:-0.2.4}"
+ASSETS_VERSION="${ASSETS_VERSION:-0.2.6}"
 # Who signs boot-assets: the identity brig checks before it boots a kernel from
 # there. The build checks the same one before it packs the kernel.
 ASSETS_SIGNER_DEFAULT='^https://github\.com/brig-sh/boot-assets/\.github/workflows/build-assets\.yml@refs/heads/main$'
