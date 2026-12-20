@@ -5,7 +5,7 @@
 }:
 
 # urunc and its containerd shim, from the branch the Linux runtime bundle
-# builds: brig on NOFireAI/urunc_fork. No urunc release reads the boot
+# builds: brig-reviewed on NOFireAI/urunc_fork. No urunc release reads the boot
 # annotations Brig sets or knows the hvi monitor, so a release is not an
 # option yet. The commit is the one the bundle release records in its pins.env
 # as URUNC_REF.
