@@ -22,7 +22,14 @@
           urunc = pkgs.callPackage ./nix/urunc.nix { inherit buildGoModule; };
           hull = pkgs.callPackage ./nix/hull.nix { inherit buildGoModule; };
           brig-guest = pkgs.callPackage ./nix/guest.nix { };
-          brig-runtime = pkgs.callPackage ./nix/runtime.nix { inherit brig urunc brig-guest; };
+          brig-runtime = pkgs.callPackage ./nix/runtime.nix {
+            inherit
+              brig
+              urunc
+              hull
+              brig-guest
+              ;
+          };
         in
         {
           inherit

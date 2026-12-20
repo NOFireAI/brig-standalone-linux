@@ -26,7 +26,8 @@ testers.nixosTest {
     machine.succeed("test -c /dev/vhost-vsock")
     out = machine.succeed("brig doctor || true")
     print(out)
-    assert "ok  runtime" in out, "doctor did not find nerdctl"
+    assert "ok  runtime   hull " in out, "doctor did not find hull as the runtime"
+    assert "ok  tools     hvi " in out, "doctor did not find hvi"
     assert "ok  boot" in out, "doctor did not find the boot assets"
     assert "ok  rootfs" in out, "doctor found no overlay root"
     machine.succeed("brig version | grep -q 0.7.5")

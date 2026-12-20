@@ -5,6 +5,7 @@
   makeWrapper,
   brig,
   urunc,
+  hull,
   brig-guest,
   containerd,
   nerdctl,
@@ -14,6 +15,7 @@
   util-linux,
   cosign,
   oras,
+  procps,
   e2fsprogs,
 }:
 
@@ -134,8 +136,11 @@ let
   '';
 
   # What nerdctl runs on the client side: the CNI plugins call iptables, and
-  # brig enforces an egress policy with nft and nsenter.
+  # brig enforces an egress policy with nft and nsenter. Under hull, brig
+  # lists processes with ps to find the gateways it started, and
+  # `brig doctor` looks for hvi on PATH when the runtime is not the bundle's.
   clientPath = lib.makeBinPath [
+    brig-guest
     nerdctl
     urunc
     iptables
@@ -143,6 +148,7 @@ let
     util-linux
     cosign
     oras
+    procps
   ];
 
   # containerd finds the shim on its own PATH.
@@ -161,6 +167,7 @@ runCommand "brig-runtime"
         etc
         brig
         urunc
+        hull
         brig-guest
         ;
     };
@@ -185,12 +192,17 @@ runCommand "brig-runtime"
         --set-default CONTAINERD_SNAPSHOTTER overlayfs \
         --set-default NERDCTL_TOML "${etc}/etc/nerdctl.toml" \
         --set-default CNI_PATH "${cni-plugins}/bin" \
-        --set-default BRIG_RUNTIME nerdctl \
-        --set-default BRIG_RUNTIME_BIN "${nerdctl}/bin/nerdctl" \
+        --set-default BRIG_RUNTIME hull \
+        --set-default BRIG_RUNTIME_BIN "${hull}/bin/hull" \
         --set-default BRIG_BOOT_ASSETS "${brig-guest}/share/guest" \
         --prefix PATH : "${clientPath}"
     done
     ln -s ${brig}/bin/brig-broker $out/bin/brig-broker
+    # hull with the same defaults, so a hand-run `hull ps` lists the sandboxes
+    # brig booted.
+    makeWrapper ${hull}/bin/hull $out/bin/hull \
+      --set-default CONTAINERD_ADDRESS "unix://${sock}" \
+      --set-default CONTAINERD_NAMESPACE brig
     # nerdctl with the same defaults, so a hand-run `nerdctl ps` talks to
     # brig's containerd and not to /run/containerd.
     makeWrapper ${nerdctl}/bin/nerdctl $out/bin/nerdctl \
