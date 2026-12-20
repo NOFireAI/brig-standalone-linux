@@ -78,6 +78,14 @@ let
     enabled = false
     destination = "${stateDir}/log/timestamps.log"
 
+    # The host paths a container's annotations may name: the boot kernel and
+    # initrd, which BRIG_BOOT_ASSETS can point anywhere, and hull's gateway
+    # socket, under the user's home. All of /, as in the bundle: whoever
+    # reaches this containerd can already start a container that mounts any
+    # host path, so a narrower list only breaks those callers.
+    [runtime]
+    annotation_host_dirs = ["/"]
+
     [monitors.hvi]
     default_memory_mb = 256
     default_vcpus = 1
