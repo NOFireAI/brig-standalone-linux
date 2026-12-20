@@ -9,7 +9,7 @@
 # brig-sh/boot-assets, and hvi is a static binary from brig-sh/hvi-vmm. Until
 # those build here, the bundle tarball is the source, pinned by the sha256 its
 # signed checksums.txt lists. The initrd and urunc have to match, so this
-# release is one whose pins.env names the commit in urunc.nix.
+# release is one whose pins.env names the commits in urunc.nix and hull.nix.
 #
 # virtiofsd and cloud-hypervisor come from the same tarball although nixpkgs
 # has both: urunc pivots into a monitor rootfs of its own before it spawns
