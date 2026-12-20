@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "brig";
-  version = "0.5.0";
+  version = "0.7.5";
 
   src = fetchFromGitHub {
     owner = "brig-sh";
     repo = "brig";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HPkr/fHTi8QHIR09PVTDMAPefdtV6K9kYXVLdtbPupY=";
+    hash = "sha256-zaMeljzn7NQ9DLT4v4IKvYTyabu09wF7Usf+vgIX3Cc=";
   };
 
-  vendorHash = "sha256-513twbhAd5XxpvGisWoCGwmIFtK0fypViOOBpMNjNEQ=";
+  vendorHash = "sha256-55pdjgKmEUsbA1ngtK2bOJvvw/M0s+EAjb1ZULVbz2I=";
 
   subPackages = [
     "cmd/brig"
@@ -36,9 +36,9 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-s"
     "-w"
-    "-X github.com/brig-sh/brig/internal/buildinfo.gitCommit=8059e00a8a8741a94177aa19626886f63eb396e1"
-    "-X github.com/brig-sh/brig/internal/buildinfo.gitCommitTime=2026-10-31T12:08:40Z"
-    "-X github.com/brig-sh/brig/internal/buildinfo.gitDescribe=v${finalAttrs.version}-0-g8059e00"
+    "-X github.com/brig-sh/brig/internal/buildinfo.gitCommit=7e622d3faf4a81970f0175d8fc50e6beb2ce83d1"
+    "-X github.com/brig-sh/brig/internal/buildinfo.gitCommitTime=2026-12-15T21:14:03Z"
+    "-X github.com/brig-sh/brig/internal/buildinfo.gitDescribe=v${finalAttrs.version}-0-g7e622d3"
   ];
 
   nativeBuildInputs = [ installShellFiles ];
@@ -72,8 +72,9 @@ buildGoModule (finalAttrs: {
       Brig boots a coding agent in a microVM and hands it a project directory
       and named credentials, nothing else. This package holds the brig CLI,
       the brigd session daemon and the brig-broker credential broker. It does
-      not include a runtime: on Linux Brig drives nerdctl with the urunc shim,
-      on macOS the hull runtime. `brig doctor` reports what is missing, and
+      not include a runtime: Brig drives hull on macOS and on Linux, where
+      hull boots sandboxes through containerd and the urunc shim.
+      `brig doctor` reports what is missing, and
       https://brig.sh/docs/install/ says how to install the runtime.
     '';
     homepage = "https://brig.sh";

@@ -29,6 +29,6 @@ testers.nixosTest {
     assert "ok  runtime" in out, "doctor did not find nerdctl"
     assert "ok  boot" in out, "doctor did not find the boot assets"
     assert "ok  rootfs" in out, "doctor found no overlay root"
-    machine.succeed("brig version | grep -q 0.5.0")
+    machine.succeed("brig version | grep -q 0.7.5")
   '';
 }
