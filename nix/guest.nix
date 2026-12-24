@@ -6,10 +6,10 @@
 
 # The guest kernel, the container-initrd and the monitors, taken from the
 # Linux runtime bundle release. The kernel and the initrd come from
-# brig-sh/boot-assets. The v0.1.0-rc21 tarball pinned below predates it, and
-# carries the ones from hull-assets. hvi is a static binary from brig-sh/hull.
-# Until those build here, the bundle tarball is the source, pinned by the
-# sha256 its signed checksums.txt lists.
+# brig-sh/boot-assets, and hvi is a static binary from brig-sh/hvi-vmm. Until
+# those build here, the bundle tarball is the source, pinned by the sha256 its
+# signed checksums.txt lists. The initrd and urunc have to match, so this
+# release is one whose pins.env names the commits in urunc.nix and hull.nix.
 #
 # virtiofsd and cloud-hypervisor come from the same tarball although nixpkgs
 # has both: urunc pivots into a monitor rootfs of its own before it spawns
@@ -20,7 +20,7 @@
 # file against the release's checksums.txt, whose cosign signature and
 # certificate sit beside it, the way the bundle's installer leaves them.
 let
-  version = "0.1.0-rc21";
+  version = "0.1.0-rc26";
   base = "https://github.com/NOFireAI/brig-standalone-linux/releases/download/v${version}";
   release =
     name: hash:
@@ -28,15 +28,15 @@ let
       url = "${base}/${name}";
       sha256 = hash;
     };
-  checksums = release "checksums.txt" "441bc9aaded057ed301b9e7bec265c4d75d2c418f32fc75a45dd841736ce67fa";
-  signature = release "checksums.txt.sig" "bcfb6a50348c2f3a760419c5e2ad290bbe816ee57f77c2653543d7c1b1e83dc6";
-  certificate = release "checksums.txt.pem" "d2cd0ff6918724d50dbe22d915a3dd9ee5cd3b26a26d4b0d52cdbf950bf84744";
+  checksums = release "checksums.txt" "7d960550fbea4d25fa43600c1a6c61a176964afbaa2d54a8255d83ea51353d90";
+  signature = release "checksums.txt.sig" "73606fce8dd3e1ff0256b745f93e3ebd40780fbdccf9c091c7c72abcb2e8a4d2";
+  certificate = release "checksums.txt.pem" "a08ea83385f197a51fdc28c6b53277ea398d31a4f5293f2d1b8fb2a629f07219";
   arch =
     stdenvNoCC.hostPlatform.go.GOARCH
       or (if stdenvNoCC.hostPlatform.isAarch64 then "arm64" else "amd64");
   hashes = {
-    amd64 = "3a376bb1da931c876d512643a205fd6ccefc6a8f6f696bdc6c548a477ef3205f";
-    arm64 = "bcf280444a78adca58c5e89336edc6c55893f3da6416bc9bc2a103ad0e4c9b36";
+    amd64 = "ac96a95a11eea611754cfc3a92fa54d6e61982525da28e9a33ffc3b362d46e4a";
+    arm64 = "f13d80c22aba3841de436e7d347fcc374f0f4628397f5293d6946ec8d73f4c99";
   };
 in
 stdenvNoCC.mkDerivation {

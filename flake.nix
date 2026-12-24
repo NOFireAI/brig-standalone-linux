@@ -16,15 +16,26 @@
       packages = forAll (
         pkgs:
         let
-          brig = pkgs.callPackage ./nix/brig.nix { };
-          urunc = pkgs.callPackage ./nix/urunc.nix { };
+          # The bundle builds these with Go 1.26, and nixpkgs defaults to 1.27.
+          buildGoModule = pkgs.buildGo126Module;
+          brig = pkgs.callPackage ./nix/brig.nix { inherit buildGoModule; };
+          urunc = pkgs.callPackage ./nix/urunc.nix { inherit buildGoModule; };
+          hull = pkgs.callPackage ./nix/hull.nix { inherit buildGoModule; };
           brig-guest = pkgs.callPackage ./nix/guest.nix { };
-          brig-runtime = pkgs.callPackage ./nix/runtime.nix { inherit brig urunc brig-guest; };
+          brig-runtime = pkgs.callPackage ./nix/runtime.nix {
+            inherit
+              brig
+              urunc
+              hull
+              brig-guest
+              ;
+          };
         in
         {
           inherit
             brig
             urunc
+            hull
             brig-guest
             brig-runtime
             ;
