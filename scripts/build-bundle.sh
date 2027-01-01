@@ -1619,7 +1619,8 @@ ExecStart=$BIN_DIR/containerd --config $ETC_DIR/containerd.toml
 # Hand the socket to the brig group so a non-root member can drive the stack.
 ExecStartPost=/bin/sh -c 'for _ in 1 2 3 4 5; do [ -S $CONTAINERD_SOCK ] && break; sleep 1; done; chgrp $BRIG_GROUP $CONTAINERD_SOCK 2>/dev/null || true; chmod 0660 $CONTAINERD_SOCK 2>/dev/null || true'
 LimitNPROC=infinity
-LimitCORE=infinity
+# The VMs inherit this limit, and a core of a VM has the guest's memory in it.
+LimitCORE=0
 TasksMax=infinity
 OOMScoreAdjust=-999
 

@@ -224,7 +224,8 @@ runCommand "brig-runtime"
     RestartSec=5
     ExecStart=$out/bin/brig-containerd
     LimitNPROC=infinity
-    LimitCORE=infinity
+    # The VMs inherit this limit, and a core of a VM has the guest's memory in it.
+    LimitCORE=0
     TasksMax=infinity
     OOMScoreAdjust=-999
 
